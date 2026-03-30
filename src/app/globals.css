@@ -1,0 +1,85 @@
+/* ================================
+   LUXE NOVA — Design Tokens
+   Import once in globals.css
+   ================================ */
+ 
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+ 
+:root {
+  /* ── Brand Colors ── */
+  --bg:            #0d0d0d;
+  --bg-soft:       #111110;
+  --bg-card:       #161614;
+  --bg-elevated:   #1c1c1a;
+  --accent:        #c9a96e;
+  --accent-light:  #e8c98a;
+  --accent-dim:    rgba(201, 169, 110, 0.15);
+  --accent-border: rgba(201, 169, 110, 0.3);
+  --text-primary:  #f5f0e8;
+  --text-muted:    rgba(245, 240, 232, 0.45);
+  --text-subtle:   rgba(245, 240, 232, 0.25);
+  --border:        rgba(255, 255, 255, 0.07);
+  --border-gold:   rgba(201, 169, 110, 0.2);
+ 
+  /* ── Typography ── */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body:    'DM Sans', Helvetica, sans-serif;
+ 
+  /* ── Spacing ── */
+  --section-pad: 100px 80px;
+  --section-pad-sm: 60px 24px;
+ 
+  /* ── Transitions ── */
+  --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+ 
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+ 
+html {
+  scroll-behavior: smooth;
+}
+ 
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+ 
+/* Shared gold shimmer line utility */
+.gold-line::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.4;
+}
+.about{
+  max-width:900px;
+  margin:60px auto;
+  padding:20px;
+  line-height:1.7;
+}
+
+.about h1{
+  font-size:36px;
+  margin-bottom:20px;
+}
+
+.about h2{
+  margin-top:30px;
+  margin-bottom:10px;
+}
+
+.about ul{
+  margin-top:10px;
+  padding-left:20px;
+}
+
+

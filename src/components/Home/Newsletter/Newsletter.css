@@ -1,0 +1,198 @@
+/* ================================
+   Newsletter — LUXE NOVA
+   ================================ */
+
+.newsletter {
+  position: relative;
+  padding: 100px 80px;
+  background: var(--bg-elevated);
+  overflow: hidden;
+  border-top: 1px solid var(--border-gold);
+  border-bottom: 1px solid var(--border-gold);
+}
+
+/* Large watermark text */
+.newsletter__watermark {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: 180px;
+  font-weight: 300;
+  color: var(--accent);
+  opacity: 0.04;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  letter-spacing: 0.1em;
+}
+
+.newsletter__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.newsletter__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.newsletter__eyebrow-line { width: 28px; height: 1px; background: var(--accent); }
+.newsletter__eyebrow-text { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); }
+
+.newsletter__title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4.5vw, 56px);
+  font-weight: 300;
+  color: var(--text-primary);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.newsletter__title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.newsletter__subtitle {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.75;
+  max-width: 480px;
+}
+
+/* Offer pill */
+.newsletter__offer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 20px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-dim);
+}
+
+.newsletter__offer-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.newsletter__offer-text {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* Form */
+.newsletter__form {
+  display: flex;
+  width: 100%;
+  max-width: 500px;
+  gap: 0;
+  border: 1px solid var(--accent-border);
+  transition: border-color 0.3s;
+}
+
+.newsletter__form:focus-within {
+  border-color: var(--accent);
+}
+
+.newsletter__input {
+  flex: 1;
+  padding: 16px 20px;
+  background: var(--bg-card);
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: 0.04em;
+}
+
+.newsletter__input::placeholder {
+  color: var(--text-subtle);
+  letter-spacing: 0.06em;
+}
+
+.newsletter__btn {
+  padding: 16px 28px;
+  background: var(--accent);
+  color: #0d0d0d;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.3s, box-shadow 0.3s;
+}
+
+.newsletter__btn:hover {
+  background: var(--accent-light);
+  box-shadow: 0 8px 24px rgba(201,169,110,0.3);
+}
+
+.newsletter__btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.newsletter__success {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  animation: fade-up 0.5s var(--ease-out) forwards;
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.newsletter__privacy {
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--text-subtle);
+  letter-spacing: 0.06em;
+  line-height: 1.6;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .newsletter { padding: 60px 24px; }
+
+  .newsletter__form {
+    flex-direction: column;
+    border: none;
+    gap: 12px;
+  }
+
+  .newsletter__input {
+    border: 1px solid var(--accent-border);
+  }
+
+  .newsletter__btn {
+    border: 1px solid var(--accent);
+    width: 100%;
+  }
+}

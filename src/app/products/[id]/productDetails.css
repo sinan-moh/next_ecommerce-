@@ -1,0 +1,298 @@
+/* ================================
+   Product Detail Page — LUXE NOVA
+   src/app/products/[id]/productDetails.css
+   ================================ */
+
+.pdp {
+  min-height: 100vh;
+  background: var(--bg);
+  padding-top: 72px;
+}
+
+/* ── Breadcrumb ── */
+.pdp__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 80px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--text-subtle);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-soft);
+}
+
+.pdp__breadcrumb a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.pdp__breadcrumb a:hover { color: var(--accent); }
+
+.pdp__breadcrumb span { opacity: 0.35; }
+.pdp__breadcrumb span:last-child { opacity: 1; color: var(--text-muted); }
+
+/* ── Two column body ── */
+.pdp__body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 600px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* ── Left: Image ── */
+.pdp__img-wrap {
+  position: relative;
+  background: #1a1a17;
+  border-right: 1px solid var(--border);
+  min-height: 560px;
+}
+
+.pdp__badge {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 5px 12px;
+  background: var(--accent);
+  color: #0d0d0d;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+.pdp__badge--sale {
+  background: #e24b4b;
+  color: #fff;
+  top: 58px;
+}
+
+/* ── Right: Info ── */
+.pdp__info {
+  padding: 52px 64px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pdp__category {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.pdp__title {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 300;
+  color: var(--text-primary);
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+}
+
+/* ── Rating ── */
+.pdp__rating {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pdp__stars {
+  display: flex;
+  gap: 3px;
+  color: var(--accent);
+}
+
+.pdp__rate {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+
+.pdp__count {
+  font-size: 12px;
+  color: var(--text-subtle);
+}
+
+/* ── Price ── */
+.pdp__price-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.pdp__price {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 300;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+}
+
+.pdp__price-old {
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--text-subtle);
+  text-decoration: line-through;
+}
+
+.pdp__discount {
+  font-size: 12px;
+  font-weight: 500;
+  color: #6fcf97;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  background: rgba(111, 207, 151, 0.1);
+  border: 1px solid rgba(111, 207, 151, 0.2);
+}
+
+/* ── Divider ── */
+.pdp__divider {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── Description ── */
+.pdp__description {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.9;
+  letter-spacing: 0.02em;
+}
+
+/* ── Actions ── */
+.pdp__actions {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.pdp__btn-cart {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 32px;
+  background: var(--accent);
+  color: #0d0d0d;
+  border: none;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.pdp__btn-cart:hover {
+  background: var(--accent-light);
+  box-shadow: 0 8px 28px rgba(201, 169, 110, 0.3);
+  transform: translateY(-2px);
+}
+
+.pdp__btn-wish {
+  width: 54px;
+  height: 54px;
+  background: transparent;
+  border: 1px solid var(--accent-border);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.pdp__btn-wish:hover {
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ── Meta table ── */
+.pdp__meta {
+  border: 1px solid var(--border);
+}
+
+.pdp__meta-row {
+  display: flex;
+  align-items: center;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--border);
+  gap: 16px;
+}
+
+.pdp__meta-row:last-child { border-bottom: none; }
+
+.pdp__meta-label {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+  min-width: 110px;
+  flex-shrink: 0;
+}
+
+.pdp__meta-value {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--text-primary);
+  letter-spacing: 0.04em;
+}
+
+.pdp__meta-value--green { color: #6fcf97; }
+
+/* ── Back link ── */
+.pdp__back {
+  padding: 32px 80px 48px;
+  border-top: 1px solid var(--border);
+}
+
+.pdp__back-link {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-gold);
+  padding-bottom: 3px;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.pdp__back-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .pdp__breadcrumb { padding: 16px 24px; }
+  .pdp__body { grid-template-columns: 1fr; }
+  .pdp__img-wrap {
+    min-height: 360px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .pdp__info { padding: 32px 24px; }
+  .pdp__back { padding: 24px; }
+}
+
+@media (max-width: 480px) {
+  .pdp__price { font-size: 28px; }
+  .pdp__actions { flex-direction: column; }
+  .pdp__btn-wish { width: 100%; height: 48px; }
+}

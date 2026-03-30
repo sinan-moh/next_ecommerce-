@@ -1,0 +1,221 @@
+/* ================================
+   BestSellers — LUXE NOVA
+   src/components/Home/BestSellers/BestSellers.css
+   ================================ */
+
+.bestsellers {
+  padding: var(--section-pad);
+  background: var(--bg);
+}
+
+/* ── Header ── */
+.bestsellers__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.bestsellers__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.bestsellers__eyebrow-line {
+  width: 32px;
+  height: 1px;
+  background: var(--accent);
+  display: block;
+}
+
+.bestsellers__eyebrow-text {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.bestsellers__title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 300;
+  color: var(--text-primary);
+}
+
+.bestsellers__link {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-gold);
+  padding-bottom: 3px;
+  white-space: nowrap;
+  transition: color 0.3s, border-color 0.3s;
+}
+
+.bestsellers__link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ── List ── */
+.bestsellers__list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Item row — now a div ── */
+.bs-item {
+  display: grid;
+  grid-template-columns: 88px 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.25s, padding 0.25s;
+}
+
+.bs-item:first-child {
+  border-top: 1px solid var(--border);
+}
+
+.bs-item:hover {
+  background: var(--accent-dim);
+  padding-left: 16px;
+  padding-right: 16px;
+  margin: 0 -16px;
+}
+
+/* ── Image — is a Link ── */
+.bs-item__image {
+  display: block;
+  position: relative;
+  width: 88px;
+  height: 100px;
+  overflow: hidden;
+  background: #1a1a17;
+  border: 1px solid var(--border);
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.bs-item__image img {
+  transition: transform 0.5s var(--ease);
+}
+
+.bs-item:hover .bs-item__image img {
+  transform: scale(1.07);
+}
+
+/* ── Info — is a Link ── */
+.bs-item__info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+}
+
+.bs-item__rank {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.bs-item__name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.2s;
+}
+
+.bs-item__info:hover .bs-item__name {
+  color: var(--accent);
+}
+
+/* Rating */
+.bs-item__rating {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.bs-item__stars {
+  display: flex;
+  gap: 2px;
+  color: var(--accent);
+}
+
+.bs-item__rate {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.bs-item__reviews {
+  font-size: 11px;
+  color: var(--text-subtle);
+}
+
+/* ── Right ── */
+.bs-item__right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.bs-item__price {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* ✅ Link styled as button — no onClick needed */
+.bs-item__add {
+  padding: 8px 20px;
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: transparent;
+  white-space: nowrap;
+  transition: background 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.bs-item__add:hover {
+  background: var(--accent);
+  color: #0d0d0d;
+  border-color: var(--accent);
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .bestsellers { padding: var(--section-pad-sm); }
+
+  .bs-item {
+    grid-template-columns: 64px 1fr;
+  }
+
+  .bs-item__right {
+    display: none;
+  }
+}

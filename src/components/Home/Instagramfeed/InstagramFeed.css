@@ -1,0 +1,143 @@
+/* ================================
+   InstagramFeed — LUXE NOVA
+   ================================ */
+
+.instagram {
+  padding: var(--section-pad);
+  background: var(--bg);
+}
+
+.instagram__header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.instagram__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.instagram__eyebrow-line { width: 28px; height: 1px; background: var(--accent); }
+.instagram__eyebrow-text { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); }
+
+.instagram__title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.5vw, 48px);
+  font-weight: 300;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+}
+
+.instagram__handle {
+  font-size: 13px;
+  font-weight: 300;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.instagram__handle a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.instagram__handle a:hover { opacity: 0.7; }
+
+/* ── Grid ── */
+.instagram__grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 8px;
+  margin-bottom: 40px;
+}
+
+.ig-tile {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.ig-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.82) saturate(0.85);
+  transition: transform 0.6s var(--ease), filter 0.4s;
+}
+
+.ig-tile:hover img {
+  transform: scale(1.08);
+  filter: brightness(0.6) saturate(0.8);
+}
+
+.ig-tile__overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+
+.ig-tile:hover .ig-tile__overlay { opacity: 1; }
+
+.ig-tile__icon {
+  color: var(--text-primary);
+  width: 22px;
+  height: 22px;
+}
+
+.ig-tile__likes {
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.1em;
+  color: var(--text-primary);
+}
+
+/* ── CTA ── */
+.instagram__cta-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.instagram__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 36px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: transparent;
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s, transform 0.3s var(--ease);
+}
+
+.instagram__cta:hover {
+  background: var(--accent);
+  color: #0d0d0d;
+  box-shadow: 0 12px 32px rgba(201,169,110,0.25);
+  transform: translateY(-2px);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .instagram { padding: var(--section-pad-sm); }
+  .instagram__grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .instagram__grid { grid-template-columns: repeat(2, 1fr); }
+}

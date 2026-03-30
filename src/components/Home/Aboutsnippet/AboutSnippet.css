@@ -1,0 +1,238 @@
+/* ================================
+   AboutSnippet — LUXE NOVA
+   ================================ */
+
+.about {
+  padding: var(--section-pad);
+  background: var(--bg);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+/* ── Left: Image collage ── */
+.about__visuals {
+  position: relative;
+  height: 560px;
+}
+
+.about__img-main {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 72%;
+  height: 80%;
+  overflow: hidden;
+  border: 1px solid var(--border-gold);
+}
+
+.about__img-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.85) saturate(0.9);
+  transition: transform 0.7s var(--ease);
+}
+
+.about__img-main:hover img {
+  transform: scale(1.04);
+}
+
+.about__img-accent {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 52%;
+  height: 50%;
+  overflow: hidden;
+  border: 1px solid var(--border-gold);
+}
+
+.about__img-accent img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.85) saturate(0.9);
+  transition: transform 0.7s var(--ease);
+}
+
+.about__img-accent:hover img {
+  transform: scale(1.04);
+}
+
+/* Floating stat card */
+.about__stat-card {
+  position: absolute;
+  bottom: 56px;
+  left: -24px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  padding: 20px 28px;
+  z-index: 2;
+}
+
+.about__stat-number {
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 300;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.about__stat-label {
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+/* Gold corner accent on main image */
+.about__img-main::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 32px;
+  height: 32px;
+  border-top: 1px solid var(--accent);
+  border-left: 1px solid var(--accent);
+  z-index: 1;
+  opacity: 0.7;
+}
+
+/* ── Right: Content ── */
+.about__content {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.about__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.about__eyebrow-line {
+  width: 32px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.about__eyebrow-text {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.about__title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300;
+  color: var(--text-primary);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.about__title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.about__body {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.85;
+}
+
+.about__body p + p {
+  margin-top: 16px;
+}
+
+/* Values list */
+.about__values {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.about__value {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.about__value-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+  margin-top: 6px;
+}
+
+.about__value-text {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.about__value-text strong {
+  color: var(--text-primary);
+  font-weight: 400;
+}
+
+.about__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 32px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  background: transparent;
+  align-self: flex-start;
+  transition: background 0.3s, color 0.3s, box-shadow 0.3s, transform 0.3s var(--ease);
+}
+
+.about__cta:hover {
+  background: var(--accent);
+  color: #0d0d0d;
+  box-shadow: 0 12px 32px rgba(201,169,110,0.25);
+  transform: translateY(-2px);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .about {
+    grid-template-columns: 1fr;
+    padding: var(--section-pad-sm);
+    gap: 56px;
+  }
+
+  .about__visuals {
+    height: 400px;
+  }
+
+  .about__stat-card {
+    left: 0;
+    bottom: 20px;
+  }
+}
+
+@media (max-width: 560px) {
+  .about__visuals { height: 300px; }
+}

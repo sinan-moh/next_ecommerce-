@@ -1,0 +1,185 @@
+/* ================================
+   Promo Banner — LUXE NOVA
+   ================================ */
+
+.promo {
+  position: relative;
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border-gold);
+  border-bottom: 1px solid var(--border-gold);
+  padding: 80px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.promo__bg-text {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: 200px;
+  font-weight: 300;
+  color: var(--accent);
+  opacity: 0.03;
+  letter-spacing: 0.1em;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.promo__content {
+  position: relative;
+  z-index: 1;
+}
+
+.promo__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.promo__tag-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.promo__tag-text {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.promo__headline {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 72px);
+  font-weight: 300;
+  color: var(--text-primary);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+
+.promo__headline strong {
+  color: var(--accent);
+  font-weight: 300;
+}
+
+.promo__subtext {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-top: 16px;
+  max-width: 420px;
+}
+
+/* ── Right side ── */
+.promo__right {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 28px;
+}
+
+/* Countdown */
+.promo__countdown {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.promo__time-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.promo__time-value {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 300;
+  color: var(--text-primary);
+  line-height: 1;
+  min-width: 68px;
+  text-align: center;
+  background: var(--bg-card);
+  border: 1px solid var(--border-gold);
+  padding: 12px 16px;
+}
+
+.promo__time-label {
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.promo__time-sep {
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 300;
+  color: var(--accent);
+  margin-top: 12px;
+  opacity: 0.6;
+}
+
+.promo__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 36px;
+  background: var(--accent);
+  color: #0d0d0d;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.3s, box-shadow 0.3s, transform 0.3s var(--ease);
+}
+
+.promo__cta:hover {
+  background: var(--accent-light);
+  box-shadow: 0 12px 40px rgba(201,169,110,0.35);
+  transform: translateY(-2px);
+}
+
+.promo__code {
+  font-size: 12px;
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+}
+
+.promo__code span {
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .promo {
+    padding: 56px 24px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .promo__right {
+    align-items: flex-start;
+    width: 100%;
+  }
+}

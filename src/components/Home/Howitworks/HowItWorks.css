@@ -1,0 +1,103 @@
+/* ================================
+   HowItWorks — LUXE NOVA
+   ================================ */
+
+.how { padding: var(--section-pad); background: var(--bg-soft); position: relative; }
+.how::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0.2; }
+
+.how__header { text-align: center; margin-bottom: 72px; }
+.how__eyebrow { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.how__eyebrow-line { width: 28px; height: 1px; background: var(--accent); }
+.how__eyebrow-text { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); }
+.how__title { font-family: var(--font-display); font-size: clamp(32px, 4vw, 52px); font-weight: 300; color: var(--text-primary); }
+
+.how__steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  position: relative;
+}
+
+/* Connecting line */
+.how__steps::before {
+  content: '';
+  position: absolute;
+  top: 36px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent-border), var(--accent-border));
+  z-index: 0;
+}
+
+.how__step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+.how__step-icon {
+  width: 72px;
+  height: 72px;
+  border: 1px solid var(--accent-border);
+  background: var(--bg-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  margin-bottom: 28px;
+  transition: background 0.3s, border-color 0.3s, transform 0.3s var(--ease);
+}
+
+.how__step:hover .how__step-icon {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+
+.how__step-icon svg { width: 26px; height: 26px; }
+
+.how__step-num {
+  position: absolute;
+  top: -10px;
+  right: calc(50% - 44px);
+  width: 20px;
+  height: 20px;
+  background: var(--accent);
+  color: #0d0d0d;
+  font-size: 10px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.how__step-title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--text-primary);
+  margin-bottom: 10px;
+  letter-spacing: 0.02em;
+}
+
+.how__step-desc {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.75;
+}
+
+@media (max-width: 900px) {
+  .how { padding: var(--section-pad-sm); }
+  .how__steps { grid-template-columns: repeat(2, 1fr); gap: 48px; }
+  .how__steps::before { display: none; }
+}
+@media (max-width: 560px) {
+  .how__steps { grid-template-columns: 1fr; }
+}

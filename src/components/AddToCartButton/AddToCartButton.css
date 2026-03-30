@@ -1,0 +1,60 @@
+/* src/components/AddToCartButton/AddToCartButton.css */
+
+.add-cart-btn {
+  width: calc(100% - 32px);
+  margin: 0 16px 16px;
+  padding: 11px;
+  background: transparent;
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.add-cart-btn:hover {
+  background: var(--accent);
+  color: #0d0d0d;
+  border-color: var(--accent);
+  box-shadow: 0 6px 20px rgba(201, 169, 110, 0.25);
+}
+
+/* ✅ Green when added */
+.add-cart-btn--added {
+  background: #6fcf97 !important;
+  color: #0d0d0d !important;
+  border-color: #6fcf97 !important;
+}
+
+/* ✅ Gold filled when already in cart */
+.add-cart-btn--in-cart {
+  background: var(--accent-dim);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.add-cart-btn--in-cart:hover {
+  background: var(--accent);
+  color: #0d0d0d;
+}
+
+/* ── Detail page variant — full width, larger ── */
+.add-cart-btn--detail {
+  flex: 1;
+  width: 100%;
+  margin: 0;
+  padding: 16px 32px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}

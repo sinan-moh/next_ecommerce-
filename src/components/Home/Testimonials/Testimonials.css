@@ -1,0 +1,170 @@
+/* ================================
+   Testimonials — LUXE NOVA
+   ================================ */
+
+.testimonials {
+  padding: var(--section-pad);
+  background: var(--bg-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonials::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.2;
+}
+
+.testimonials__header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.testimonials__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.testimonials__eyebrow-line { width: 28px; height: 1px; background: var(--accent); }
+.testimonials__eyebrow-text { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); }
+
+.testimonials__title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 300;
+  color: var(--text-primary);
+}
+
+/* ── Grid ── */
+.testimonials__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* ── Card ── */
+.tcard {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: border-color 0.3s, transform 0.3s var(--ease);
+  position: relative;
+}
+
+.tcard:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-4px);
+}
+
+/* Quote mark */
+.tcard::before {
+  content: '\201C';
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  font-family: var(--font-display);
+  font-size: 72px;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+.tcard__stars {
+  display: flex;
+  gap: 3px;
+  color: var(--accent);
+}
+
+.tcard__stars svg {
+  width: 14px;
+  height: 14px;
+}
+
+.tcard__quote {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--text-primary);
+  line-height: 1.7;
+  flex: 1;
+}
+
+.tcard__divider {
+  width: 32px;
+  height: 1px;
+  background: var(--accent-border);
+}
+
+.tcard__author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.tcard__avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--accent-border);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.tcard__info {}
+
+.tcard__name {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-primary);
+  letter-spacing: 0.04em;
+}
+
+.tcard__meta {
+  font-size: 11px;
+  font-weight: 300;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  margin-top: 3px;
+}
+
+.tcard__tag {
+  margin-left: auto;
+  padding: 4px 10px;
+  border: 1px solid var(--accent-border);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* Featured card — slightly larger */
+.tcard--featured {
+  border-color: var(--accent-border);
+  background: var(--bg-elevated);
+}
+
+.tcard--featured .tcard__quote {
+  font-size: 19px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .testimonials { padding: var(--section-pad-sm); }
+  .testimonials__grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+  .testimonials__grid { grid-template-columns: 1fr; }
+}

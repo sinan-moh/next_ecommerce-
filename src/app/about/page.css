@@ -1,0 +1,494 @@
+/* ================================
+   About Page — LUXE NOVA
+   src/app/about/about.css
+   ================================ */
+
+.about-page {
+  min-height: 100vh;
+  background: var(--bg);
+  padding-top: 72px;
+}
+
+/* ── Hero Banner ── */
+.about-hero {
+  position: relative;
+  padding: 100px 80px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border-gold);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 60px;
+}
+
+.about-hero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.6;
+}
+
+/* watermark */
+.about-hero__watermark {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: 220px;
+  font-weight: 300;
+  color: var(--accent);
+  opacity: 0.03;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  letter-spacing: 0.05em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.about-hero__content {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+}
+
+.about-hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.about-hero__eyebrow-line {
+  width: 32px;
+  height: 1px;
+  background: var(--accent);
+  display: block;
+}
+
+.about-hero__eyebrow-text {
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.about-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 6vw, 80px);
+  font-weight: 300;
+  color: var(--text-primary);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+}
+
+.about-hero__title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.about-hero__subtitle {
+  font-size: 16px;
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.85;
+  max-width: 480px;
+}
+
+/* Stats row */
+.about-hero__stats {
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.about-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 100px;
+}
+
+.about-stat__number {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 300;
+  color: var(--accent);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.about-stat__label {
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ── Story Section ── */
+.about-story {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 500px;
+}
+
+.about-story__img {
+  position: relative;
+  background: #1a1a17;
+  border-right: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.about-story__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.75) saturate(0.85);
+  transition: transform 8s ease;
+}
+
+.about-story__img:hover img {
+  transform: scale(1.04);
+}
+
+.about-story__content {
+  padding: 72px 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  background: var(--bg);
+}
+
+.about-story__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.about-story__eyebrow-line {
+  width: 28px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.about-story__eyebrow-text {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.about-story__title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 300;
+  color: var(--text-primary);
+  line-height: 1.15;
+}
+
+.about-story__title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.about-story__text {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.9;
+}
+
+.about-story__text + .about-story__text {
+  margin-top: -8px;
+}
+
+/* ── Values Section ── */
+.about-values {
+  padding: 100px 80px;
+  background: var(--bg-soft);
+  position: relative;
+}
+
+.about-values::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.2;
+}
+
+.about-values__header {
+  text-align: center;
+  margin-bottom: 64px;
+}
+
+.about-values__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.about-values__eyebrow-line {
+  width: 28px;
+  height: 1px;
+  background: var(--accent);
+}
+
+.about-values__eyebrow-text {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.about-values__title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 300;
+  color: var(--text-primary);
+}
+
+.about-values__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.about-value-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  padding: 40px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: border-color 0.3s, transform 0.3s var(--ease);
+}
+
+.about-value-card:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-4px);
+}
+
+.about-value-card__icon {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--accent-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+}
+
+.about-value-card__title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 300;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+}
+
+.about-value-card__text {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+/* ── Team Section ── */
+.about-team {
+  padding: 100px 80px;
+  background: var(--bg);
+}
+
+.about-team__header {
+  text-align: center;
+  margin-bottom: 56px;
+}
+
+.about-team__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.about-team__eyebrow-line { width: 28px; height: 1px; background: var(--accent); }
+.about-team__eyebrow-text { font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--accent); }
+
+.about-team__title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 300;
+  color: var(--text-primary);
+}
+
+.about-team__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.team-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s var(--ease);
+}
+
+.team-card:hover {
+  border-color: var(--accent-border);
+  transform: translateY(-4px);
+}
+
+.team-card__img {
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--bg-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.team-card__avatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  border: 1px solid var(--accent-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--accent);
+}
+
+.team-card__info {
+  padding: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.team-card__name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.team-card__role {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+/* ── CTA Banner ── */
+.about-cta {
+  padding: 80px;
+  background: var(--bg-elevated);
+  border-top: 1px solid var(--border-gold);
+  border-bottom: 1px solid var(--border-gold);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-cta__watermark {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: 160px;
+  font-weight: 300;
+  color: var(--accent);
+  opacity: 0.03;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.about-cta__title {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 300;
+  color: var(--text-primary);
+  position: relative;
+  z-index: 1;
+}
+
+.about-cta__title em { font-style: italic; color: var(--accent); }
+
+.about-cta__text {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--text-muted);
+  max-width: 480px;
+  line-height: 1.75;
+  position: relative;
+  z-index: 1;
+}
+
+.about-cta__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 40px;
+  background: var(--accent);
+  color: #0d0d0d;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.3s, box-shadow 0.3s, transform 0.3s;
+  position: relative;
+  z-index: 1;
+}
+
+.about-cta__btn:hover {
+  background: var(--accent-light);
+  box-shadow: 0 8px 28px rgba(201,169,110,0.35);
+  transform: translateY(-2px);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1024px) {
+  .about-hero { padding: 72px 40px; flex-direction: column; }
+  .about-story { grid-template-columns: 1fr; }
+  .about-story__img { min-height: 320px; border-right: none; border-bottom: 1px solid var(--border); }
+  .about-story__content { padding: 48px 40px; }
+  .about-values { padding: 72px 40px; }
+  .about-values__grid { grid-template-columns: 1fr 1fr; }
+  .about-team { padding: 72px 40px; }
+  .about-team__grid { grid-template-columns: repeat(2, 1fr); }
+  .about-cta { padding: 56px 40px; }
+}
+
+@media (max-width: 768px) {
+  .about-hero { padding: 56px 24px; }
+  .about-hero__stats { gap: 28px; }
+  .about-story__content { padding: 40px 24px; }
+  .about-values { padding: 56px 24px; }
+  .about-values__grid { grid-template-columns: 1fr; }
+  .about-team { padding: 56px 24px; }
+  .about-team__grid { grid-template-columns: repeat(2, 1fr); }
+  .about-cta { padding: 48px 24px; }
+}

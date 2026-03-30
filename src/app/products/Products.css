@@ -1,0 +1,204 @@
+/* ================================
+   Products Listing Page — LUXE NOVA
+   src/app/products/Products.css
+   ================================ */
+
+.plp {
+  min-height: 100vh;
+  background: var(--bg);
+  padding-top: 72px;
+}
+
+/* ── Header ── */
+.plp__header {
+  padding: 48px 80px 36px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border-gold);
+  position: relative;
+}
+
+.plp__header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.5;
+}
+
+/* Breadcrumb */
+.plp__breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  color: var(--text-subtle);
+  margin-bottom: 14px;
+  text-decoration: none;
+}
+
+.plp__breadcrumb a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.plp__breadcrumb a:hover {
+  color: var(--accent);
+}
+
+.plp__breadcrumb span {
+  opacity: 0.4;
+}
+
+/* Title */
+.plp__title {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 300;
+  color: var(--text-primary);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.plp__title em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+/* Count */
+.plp__count {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--text-muted);
+  margin-top: 10px;
+  letter-spacing: 0.06em;
+}
+
+.plp__count span {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+/* ── Category Pills ── */
+.plp__cats-wrap {
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border);
+  padding: 0 80px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.plp__cats-wrap::-webkit-scrollbar {
+  display: none;
+}
+
+.plp__cats {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  white-space: nowrap;
+}
+
+.plp__cat-pill {
+  display: inline-block;
+  padding: 16px 22px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.25s, border-color 0.25s, background 0.25s;
+  white-space: nowrap;
+}
+
+.plp__cat-pill:hover {
+  color: var(--text-primary);
+  border-bottom-color: var(--accent-border);
+}
+
+.plp__cat-pill--active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ── Product Grid ── */
+.plp__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding: 48px 80px;
+}
+
+/* ── Empty state ── */
+.plp__empty {
+  padding: 80px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.plp__empty-title {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 300;
+  color: var(--text-muted);
+}
+
+.plp__empty-text {
+  font-size: 14px;
+  font-weight: 300;
+  color: var(--text-subtle);
+}
+
+/* ── Responsive ── */
+@media (max-width: 1280px) {
+  .plp__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1024px) {
+  .plp__header {
+    padding: 36px 40px 28px;
+  }
+  .plp__cats-wrap {
+    padding: 0 40px;
+  }
+  .plp__grid {
+    grid-template-columns: repeat(3, 1fr);
+    padding: 36px 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .plp__header {
+    padding: 28px 24px 24px;
+  }
+  .plp__cats-wrap {
+    padding: 0 24px;
+  }
+  .plp__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .plp__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 16px;
+  }
+  .plp__cat-pill {
+    padding: 14px 14px;
+    font-size: 11px;
+  }
+}
