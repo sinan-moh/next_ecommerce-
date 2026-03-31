@@ -11,13 +11,6 @@ function formatPrice(price: number): string {
   return `₹${(price * 83).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`
 }
 
-const CATEGORY_LABELS: Record<string, string> = {
-  'electronics':      'Electronics',
-  'jewelery':         'Jewellery',
-  "men's clothing":   "Men's Fashion",
-  "women's clothing": "Women's Fashion",
-}
-
 // ── Icons ─────────────────────────────────────────────
 const StarFilled = () => (
   <svg viewBox="0 0 24 24" fill="currentColor" width="11" height="11">
@@ -32,13 +25,17 @@ const StarEmpty = () => (
   </svg>
 )
 
-// ── Single card — server component ───────────────────
+// ── Single card ───────────────────────────────────────
 function ProductCard({ product }: { product: Product }) {
-  const fullStars     = Math.floor(product.rating.rate)
-  const categoryLabel = CATEGORY_LABELS[product.category] ?? product.category
-  const isSale        = product.price < 20
-  const originalPrice = isSale ? product.price * 1.3 : null
-  const badge         = product.rating.rate >= 4.5 ? 'Top Rated' : isSale ? 'Sale' : null
+  const fullStars     = Math.floor(product.rating)              // ← was product.rating.rate
+  const categoryLabel = product.category                        // ← removed CATEGORY_LABELS
+  const isSale        = product.discountPercentage > 0          // ← was product.price < 20
+  const originalPrice = isSale
+    ? product.price / (1 - product.discountPercentage / 100)    // ← actual original price
+    : null
+  const badge         = product.rating >= 4.5                   // ← was product.rating.rate
+    ? 'Top Rated'
+    : isSale ? 'Sale' : null
 
   return (
     <Link href={`/products/${product.id}`} className="product-card">
@@ -46,25 +43,19 @@ function ProductCard({ product }: { product: Product }) {
       {/* ── Image ── */}
       <div className="product-card__image-wrap">
         <Image
-          src={product.image}
+          src={product.thumbnail}                               // ← was product.image
           alt={product.title}
           fill
           sizes="(max-width: 768px) 50vw, 25vw"
           style={{ objectFit: 'contain', padding: '20px', background: '#1a1a17' }}
           unoptimized
         />
-
-        {/* Badge */}
         {badge && (
           <span className={`product-card__badge${isSale ? ' product-card__badge--sale' : ''}`}>
             {badge}
           </span>
         )}
-
-        {/* Quick Add */}
-        <div className="product-card__quick-add">
-          + Quick Add
-        </div>
+        <div className="product-card__quick-add">+ Quick Add</div>
       </div>
 
       {/* ── Info ── */}
@@ -72,6 +63,13 @@ function ProductCard({ product }: { product: Product }) {
         <span className="product-card__brand">{categoryLabel}</span>
 
         <h3 className="product-card__name">{product.title}</h3>
+
+        {/* Brand — new in dummyjson */}
+        {product.brand && (
+          <span style={{ fontSize: '11px', opacity: 0.4, letterSpacing: '0.06em' }}>
+            {product.brand}
+          </span>
+        )}
 
         {/* Stars */}
         <div className="product-card__rating">
@@ -82,8 +80,12 @@ function ProductCard({ product }: { product: Product }) {
                 : <StarEmpty key={star} />
             )}
           </div>
-          <span className="product-card__rate">{product.rating.rate.toFixed(1)}</span>
-          <span className="product-card__reviews">({product.rating.count})</span>
+          <span className="product-card__rate">
+            {product.rating.toFixed(1)}                         {/* ← was product.rating.rate */}
+          </span>
+          <span className="product-card__reviews">
+            ({product.stock})                                   {/* ← was product.rating.count */}
+          </span>
         </div>
 
         {/* Price */}
@@ -93,7 +95,9 @@ function ProductCard({ product }: { product: Product }) {
             <span className="product-card__price-old">{formatPrice(originalPrice)}</span>
           )}
           {isSale && (
-            <span className="product-card__discount">23% off</span>
+            <span className="product-card__discount">
+              {Math.round(product.discountPercentage)}% off      {/* ← was hardcoded 23% */}
+            </span>
           )}
         </div>
       </div>
@@ -102,16 +106,13 @@ function ProductCard({ product }: { product: Product }) {
   )
 }
 
-// ── Main section — server component ──────────────────
+// ── Main section ──────────────────────────────────────
 export default async function Products() {
-
-  // ✅ Fetch only 8 products for homepage preview
   const products = await ProductService.getLimitedProducts(8)
 
   return (
     <section className="products" id="products">
 
-      {/* ── Header ── */}
       <div className="products__header">
         <div>
           <div className="products__eyebrow">
@@ -125,7 +126,6 @@ export default async function Products() {
         </Link>
       </div>
 
-      {/* ── Grid ── */}
       {products.length === 0 ? (
         <div className="products__error">
           Could not load products. Please try again later.

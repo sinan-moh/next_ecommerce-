@@ -30,8 +30,9 @@ export default async function BestSellers() {
   const allProducts = await ProductService.getProducts()
 
   // Sort by highest rating → top 5
+  // dummyjson: rating is a plain number, not { rate, count }
   const topProducts: Product[] = [...allProducts]
-    .sort((a, b) => b.rating.rate - a.rating.rate)
+    .sort((a, b) => b.rating - a.rating)           // ← was b.rating.rate - a.rating.rate
     .slice(0, 5)
 
   return (
@@ -54,16 +55,15 @@ export default async function BestSellers() {
       {/* ── List ── */}
       <div className="bestsellers__list">
         {topProducts.map((product, index) => {
-          const fullStars = Math.floor(product.rating.rate)
+          const fullStars = Math.floor(product.rating)   // ← was product.rating.rate
           const rank      = String(index + 1).padStart(2, '0')
 
           return (
             <div key={product.id} className="bs-item">
 
-              {/* Clicking image or name → product page */}
               <Link href={`/products/${product.id}`} className="bs-item__image">
                 <Image
-                  src={product.image}
+                  src={product.thumbnail}                // ← was product.image
                   alt={product.title}
                   fill
                   sizes="80px"
@@ -72,7 +72,6 @@ export default async function BestSellers() {
                 />
               </Link>
 
-              {/* Info */}
               <Link href={`/products/${product.id}`} className="bs-item__info">
                 <span className="bs-item__rank">#{rank}</span>
                 <h3 className="bs-item__name">{product.title}</h3>
@@ -84,15 +83,17 @@ export default async function BestSellers() {
                         : <StarEmpty key={star} />
                     )}
                   </div>
-                  <span className="bs-item__rate">{product.rating.rate.toFixed(1)}</span>
-                  <span className="bs-item__reviews">({product.rating.count})</span>
+                  <span className="bs-item__rate">
+                    {product.rating.toFixed(1)}          {/* ← was product.rating.rate.toFixed(1) */}
+                  </span>
+                  <span className="bs-item__reviews">
+                    ({product.stock})                    {/* ← was product.rating.count */}
+                  </span>
                 </div>
               </Link>
 
-              {/* Right — price + Link button (no onClick) */}
               <div className="bs-item__right">
                 <span className="bs-item__price">{formatPrice(product.price)}</span>
-                {/* ✅ Link instead of button — no onClick needed in server component */}
                 <Link href={`/products/${product.id}`} className="bs-item__add">
                   View Product
                 </Link>

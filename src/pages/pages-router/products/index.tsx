@@ -1,13 +1,15 @@
+// src/pages/pages-router/products/index.tsx
+
 import { GetServerSideProps } from 'next'
 import Head from 'next/head'
 import Link from 'next/link'
-import { ProductService } from '@/src/service/ProductService'
+import { ProductService, Category } from '@/src/service/ProductService'
 import { Product } from '@/src/type/productType'
 import ProductCard from '@/src/components/ProductCart/ProductCard'
 
 type Props = {
   products:   Product[]
-  categories: string[]
+  categories: Category[]       // ← object[], not string[]
   category:   string | null
 }
 
@@ -19,7 +21,7 @@ export const getServerSideProps: GetServerSideProps<Props> = async ({ query }) =
     ProductService.getCategories(),
   ])
 
-  // Filter on the server
+  // Filter by category slug
   const products = category
     ? allProducts.filter(
         (p) => p.category.toLowerCase() === decodeURIComponent(category).toLowerCase()
@@ -47,9 +49,7 @@ export default function ProductsPage({ products, categories, category }: Props) 
             <span>/</span>
             <span>Products</span>
           </div>
-          <h1 className="plp__title">
-            Our <em>Collection</em>
-          </h1>
+          <h1 className="plp__title">Our <em>Collection</em></h1>
           <p className="plp__count">
             <span>{products.length}</span> products found
             {category && (
@@ -63,6 +63,7 @@ export default function ProductsPage({ products, categories, category }: Props) 
         {/* ── Category Pills ── */}
         <div className="plp__cats-wrap">
           <div className="plp__cats">
+
             <Link
               href="/pages-router/products"
               className={`plp__cat-pill${!category ? ' plp__cat-pill--active' : ''}`}
@@ -70,19 +71,20 @@ export default function ProductsPage({ products, categories, category }: Props) 
               All
             </Link>
 
-            {categories.map((cat) => (
+            {categories.map(({ slug, name }) => (   // ← destructure slug & name
               <Link
-                key={cat}
-                href={`/pages-router/products?category=${encodeURIComponent(cat)}`}
+                key={slug}                           // ← string key
+                href={`/pages-router/products?category=${encodeURIComponent(slug)}`}
                 className={`plp__cat-pill${
-                  category && decodeURIComponent(category).toLowerCase() === cat.toLowerCase()
+                  category && decodeURIComponent(category).toLowerCase() === slug.toLowerCase()
                     ? ' plp__cat-pill--active'
                     : ''
                 }`}
               >
-                {cat}
-              </Link>
+                {name}       
+                </Link>
             ))}
+
           </div>
         </div>
 

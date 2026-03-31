@@ -1,10 +1,9 @@
-import { ProductService } from '@/src/service/ProductService'
+import { ProductService, Category } from '@/src/service/ProductService'
 import { Product } from '@/src/type/productType'
 import Link from 'next/link'
 import ProductCard from '@/src/components/ProductCart/ProductCard'
 import './Products.css'
 
-// ── Props: Next.js passes searchParams to page components ──
 interface Props {
   searchParams: Promise<{ category?: string }>
 }
@@ -12,13 +11,14 @@ interface Props {
 export default async function ProductsPage({ searchParams }: Props) {
   const { category } = await searchParams
 
-  const allProducts:  Product[]  = await ProductService.getProducts()
-  const categories:   string[]   = await ProductService.getCategories()
+  const allProducts: Product[]  = await ProductService.getProducts()
+  const categories:  Category[] = await ProductService.getCategories()
 
-  // Filter on the server based on ?category= param
-  const products = category
-    ? allProducts.filter(
-        (p) => p.category.toLowerCase() === decodeURIComponent(category).toLowerCase()
+  // dummyjson returns Category[] — {slug, name, url}
+  // no any needed — fully typed now
+  const products: Product[] = category
+    ? allProducts.filter((p: Product) =>
+        p.category.toLowerCase() === decodeURIComponent(category).toLowerCase()
       )
     : allProducts
 
@@ -32,9 +32,7 @@ export default async function ProductsPage({ searchParams }: Props) {
           <span>/</span>
           <span>Products</span>
         </div>
-        <h1 className="plp__title">
-          Our <em>Collection</em>
-        </h1>
+        <h1 className="plp__title">Our <em>Collection</em></h1>
         <p className="plp__count">
           <span>{products.length}</span> products found
           {category && (
@@ -48,7 +46,6 @@ export default async function ProductsPage({ searchParams }: Props) {
       {/* ── Category Pills ── */}
       <div className="plp__cats-wrap">
         <div className="plp__cats">
-          {/* All — active when no category selected */}
           <Link
             href="/products"
             className={`plp__cat-pill${!category ? ' plp__cat-pill--active' : ''}`}
@@ -56,17 +53,18 @@ export default async function ProductsPage({ searchParams }: Props) {
             All
           </Link>
 
-          {categories.map((cat) => (
+          {categories.map((cat: Category) => (
             <Link
-              key={cat}
-              href={`/products?category=${encodeURIComponent(cat)}`}
+              key={cat.slug}
+              href={`/products?category=${encodeURIComponent(cat.slug)}`}
               className={`plp__cat-pill${
-                category && decodeURIComponent(category).toLowerCase() === cat.toLowerCase()
+                category &&
+                decodeURIComponent(category).toLowerCase() === cat.slug.toLowerCase()
                   ? ' plp__cat-pill--active'
                   : ''
               }`}
             >
-              {cat}
+              {cat.name}
             </Link>
           ))}
         </div>

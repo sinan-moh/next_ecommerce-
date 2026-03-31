@@ -9,13 +9,6 @@ import AddToCartButton from '@/src/components/AddToCartButton/AddToCartButton'
 import '@/src/app/products/[id]/productDetails.css'
 
 // ── Helpers ────────────────────────────────────────────────
-const CATEGORY_LABELS: Record<string, string> = {
-  'electronics':        'Electronics',
-  'jewelery':           'Jewellery',
-  "men's clothing":     "Men's Fashion",
-  "women's clothing":   "Women's Fashion",
-}
-
 function formatPrice(price: number): string {
   return `₹${(price * 83).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ',')}`
 }
@@ -51,7 +44,7 @@ export const getStaticProps: GetStaticProps = async ({ params }) => {
 
   return {
     props: { product },
-    revalidate: 60, // ISR — regenerate every 60s
+    revalidate: 60,
   }
 }
 
@@ -61,17 +54,16 @@ type Props = { product: Product }
 export default function ProductDetailPage({ product }: Props) {
   const router = useRouter()
 
-  // fallback: 'blocking' means this won't show,
-  // but good practice to handle 'fallback: true' cases
-  if (router.isFallback) {
-    return <div>Loading...</div>
-  }
+  if (router.isFallback) return <div>Loading...</div>
 
-  const fullStars     = Math.floor(product.rating.rate)
-  const categoryLabel = CATEGORY_LABELS[product.category] ?? product.category
-  const isSale        = product.price < 20
-  const originalPrice = isSale ? product.price * 1.3 : null
-  const discountPct   = isSale ? Math.round((0.3 / 1.3) * 100) : null
+  // ── dummyjson: rating is a plain number ──
+  const fullStars    = Math.floor(product.rating)         // ← was product.rating.rate
+  const categoryLabel = product.category                  // ← dummyjson already has clean slug
+  const isSale       = product.discountPercentage > 0     // ← use discountPercentage
+  const originalPrice = isSale
+    ? product.price / (1 - product.discountPercentage / 100)
+    : null
+  const discountPct  = isSale ? Math.round(product.discountPercentage) : null
 
   return (
     <>
@@ -96,7 +88,7 @@ export default function ProductDetailPage({ product }: Props) {
           {/* ── Left: Image ── */}
           <div className="pdp__img-wrap">
             <Image
-              src={product.image}
+              src={product.thumbnail}                     // ← was product.image
               alt={product.title}
               fill
               priority
@@ -104,7 +96,7 @@ export default function ProductDetailPage({ product }: Props) {
               style={{ objectFit: 'contain', padding: '40px' }}
               unoptimized
             />
-            {product.rating.rate >= 4.5 && (
+            {product.rating >= 4.5 && (                  // ← was product.rating.rate
               <span className="pdp__badge">Top Rated</span>
             )}
             {isSale && (
@@ -118,6 +110,13 @@ export default function ProductDetailPage({ product }: Props) {
             <span className="pdp__category">{categoryLabel}</span>
             <h1 className="pdp__title">{product.title}</h1>
 
+            {/* Brand (dummyjson has brand) */}
+            {product.brand && (
+              <p style={{ opacity: 0.5, fontSize: '13px', marginBottom: '8px' }}>
+                by {product.brand}
+              </p>
+            )}
+
             {/* Rating */}
             <div className="pdp__rating">
               <div className="pdp__stars">
@@ -127,8 +126,12 @@ export default function ProductDetailPage({ product }: Props) {
                     : <StarEmpty key={star} />
                 )}
               </div>
-              <span className="pdp__rate">{product.rating.rate.toFixed(1)}</span>
-              <span className="pdp__count">({product.rating.count} reviews)</span>
+              <span className="pdp__rate">
+                {product.rating.toFixed(1)}               {/* ← was product.rating.rate */}
+              </span>
+              <span className="pdp__count">
+                ({product.stock} in stock)                {/* ← was product.rating.count */}
+              </span>
             </div>
 
             {/* Price */}
@@ -143,15 +146,12 @@ export default function ProductDetailPage({ product }: Props) {
             </div>
 
             <div className="pdp__divider" />
-
             <p className="pdp__description">{product.description}</p>
-
             <div className="pdp__divider" />
 
             {/* ── Actions ── */}
             <div className="pdp__actions">
               <AddToCartButton product={product} variant="detail" />
-
               <button className="pdp__btn-wish" aria-label="Add to wishlist">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
                   stroke="currentColor" strokeWidth="1.5"
@@ -167,17 +167,29 @@ export default function ProductDetailPage({ product }: Props) {
                 <span className="pdp__meta-label">Category</span>
                 <span className="pdp__meta-value">{categoryLabel}</span>
               </div>
+              {product.brand && (
+                <div className="pdp__meta-row">
+                  <span className="pdp__meta-label">Brand</span>
+                  <span className="pdp__meta-value">{product.brand}</span>
+                </div>
+              )}
               <div className="pdp__meta-row">
                 <span className="pdp__meta-label">Rating</span>
-                <span className="pdp__meta-value">{product.rating.rate} / 5</span>
+                <span className="pdp__meta-value">
+                  {product.rating.toFixed(1)} / 5        {/* ← was product.rating.rate */}
+                </span>
               </div>
               <div className="pdp__meta-row">
-                <span className="pdp__meta-label">Reviews</span>
-                <span className="pdp__meta-value">{product.rating.count} customers</span>
+                <span className="pdp__meta-label">Stock</span>
+                <span className="pdp__meta-value">
+                  {product.stock} units                   {/* ← was product.rating.count */}
+                </span>
               </div>
               <div className="pdp__meta-row">
                 <span className="pdp__meta-label">Availability</span>
-                <span className="pdp__meta-value pdp__meta-value--green">In Stock</span>
+                <span className="pdp__meta-value pdp__meta-value--green">
+                  {product.stock > 0 ? 'In Stock' : 'Out of Stock'}
+                </span>
               </div>
             </div>
 

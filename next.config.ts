@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'fakestoreapi.com',
+        hostname: 'dummyjson.com',
       },
     ],
   },
