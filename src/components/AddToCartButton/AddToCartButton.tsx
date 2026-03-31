@@ -15,7 +15,6 @@ export default function AddToCartButton({ product, variant = 'card' }: Props) {
   const { addToCart, cart } = useCart()
   const [added, setAdded]   = useState(false)
 
-  // ✅ Derive everything directly from cart — no useEffect, no setState cascade
   const itemInCart = cart.find((i) => i.id === product.id)
 
   const label = added
@@ -31,7 +30,7 @@ export default function AddToCartButton({ product, variant = 'card' }: Props) {
       id:       product.id,
       title:    product.title,
       price:    product.price,
-      image:    product.image,
+      image:    product.thumbnail,   // ← was product.image
       category: product.category,
     })
     setAdded(true)
@@ -43,7 +42,7 @@ export default function AddToCartButton({ product, variant = 'card' }: Props) {
       className={[
         'add-cart-btn',
         `add-cart-btn--${variant}`,
-        added            ? 'add-cart-btn--added'   : '',
+        added                ? 'add-cart-btn--added'   : '',
         itemInCart && !added ? 'add-cart-btn--in-cart' : '',
       ].filter(Boolean).join(' ')}
       onClick={handleAdd}
